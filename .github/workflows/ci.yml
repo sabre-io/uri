@@ -18,11 +18,11 @@ jobs:
         code-analysis: ['no']
         include:
           - php-versions: '7.4'
-            coverage: 'none'
+            coverage: 'pcov'
             code-style: 'yes'
             code-analysis: 'yes'
           - php-versions: '8.5'
-            coverage: 'none'
+            coverage: 'pcov'
             code-style: 'no'
             code-analysis: 'yes'
     steps:
