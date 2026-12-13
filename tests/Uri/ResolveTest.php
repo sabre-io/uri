@@ -165,6 +165,18 @@ class ResolveTest extends TestCase
                 '//example.net/',
                 '//example.net/',
             ],
+            // An empty reference resolves to the base URI unchanged, which
+            // includes keeping the base query string.
+            [
+                'http://example.org/foo?a=b',
+                '',
+                'http://example.org/foo?a=b',
+            ],
+            [
+                'http://a/b/c/d;p?q',
+                '',
+                'http://a/b/c/d;p?q',
+            ],
             // Windows Paths
             [
                 'file:///C:/path/file_a.ext',
