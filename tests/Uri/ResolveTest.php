@@ -102,6 +102,16 @@ class ResolveTest extends TestCase
             ],
             // Another fragment test
             [
+                'https://example.org/foo?0',
+                '#',
+                'https://example.org/foo?0',
+            ],
+            [
+                'https://example.org/foo?0',
+                '',
+                'https://example.org/foo?0',
+            ],
+            [
                 'http://example.org/path.json',
                 '#',
                 'http://example.org/path.json',
