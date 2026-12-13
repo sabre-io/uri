@@ -237,6 +237,11 @@ class ResolveTest extends TestCase
                 '//example.net',
             ],
             [
+                '.',
+                '',
+                '/',
+            ],
+            [
                 '0',
                 '//example.net/',
                 '//example.net/',

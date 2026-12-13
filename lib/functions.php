@@ -60,9 +60,6 @@ function resolve(string $basePath, string $newPath): string
         }
     } else {
         $path = $base['path'] ?? '/';
-        if ('' === $path) {
-            $path = '/';
-        }
     }
 
     $path = _remove_dot_segments($path);
