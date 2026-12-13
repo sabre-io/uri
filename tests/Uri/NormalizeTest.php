@@ -51,6 +51,10 @@ class NormalizeTest extends TestCase
             ['http://example.org/a/b/../',      'http://example.org/a/'],
             ['http://example.org/..',           'http://example.org/'],
             ['http://example.org/a/../../b',    'http://example.org/b'],
+            // Leading relative dot segments are removed too.
+            ['../a',                            'a'],
+            ['./a',                             'a'],
+            ['.',                               ''],
             // %2E decodes to "." (section 2.3), which makes it a dot segment.
             ['http://example.org/a/%2E/b',      'http://example.org/a/b'],
             ['http://example.org/a/%2e%2E/b',   'http://example.org/b'],
@@ -88,5 +92,18 @@ class NormalizeTest extends TestCase
             // macs.
             // [ 'http://example.org/有词法别名.zh','http://example.org/%E6%9C%89%E8%AF%8D%E6%B3%95%E5%88%AB%E5%90%8D.zh'],
         ];
+    }
+
+    public function testNormalizePctEncodingReportsPcreFailure(): void
+    {
+        $previousLimit = ini_set('pcre.backtrack_limit', '0');
+        self::assertNotFalse($previousLimit);
+
+        try {
+            $this->expectException(InvalidUriException::class);
+            _normalize_pct_encoding(' ');
+        } finally {
+            ini_set('pcre.backtrack_limit', $previousLimit);
+        }
     }
 }
