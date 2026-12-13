@@ -91,8 +91,11 @@ function resolve(string $basePath, string $newPath): string
     // An empty query "http://example.com/foo?" causes 'query' to be the empty string
     if (null !== $delta['query'] && '' !== $delta['query']) {
         $newParts['query'] = $delta['query'];
-    } elseif (isset($base['query']) && null === $delta['host'] && null === $delta['path']) {
-        // Keep the old query if host and path didn't change
+    } elseif (isset($base['query']) && null === $delta['host'] && (null === $delta['path'] || '' === $delta['path'])) {
+        // Keep the old query if host and path didn't change. parse() reports an
+        // empty reference as an empty-string path (rather than null), so an
+        // empty reference must be treated the same as "no path" here, otherwise
+        // the base query would be dropped.
         $newParts['query'] = $base['query'];
     }
     // From PHP 8, no "#" fragment at all causes 'fragment' to be null.
