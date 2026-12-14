@@ -122,7 +122,14 @@ function normalize(string $uri): string
 {
     $parts = parse($uri);
 
-    if (null !== $parts['path']) {
+    // A URI with a scheme, no authority and a path that does not start with a
+    // slash (mailto:a@b.com, urn:isbn:123, tel:+1-555) has an opaque path.
+    // It has no hierarchy, so it is not a place for dot-segments or for
+    // re-encoding, and it must not be turned into an absolute path.
+    $isOpaque = null !== $parts['scheme'] && null === $parts['host']
+        && null !== $parts['path'] && !str_starts_with($parts['path'], '/');
+
+    if (null !== $parts['path'] && !$isOpaque) {
         $pathParts = explode('/', ltrim($parts['path'], '/'));
         $newPathParts = [];
         foreach ($pathParts as $pathPart) {
