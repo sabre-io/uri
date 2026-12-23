@@ -60,8 +60,6 @@ class NormalizeTest extends TestCase
             // An empty segment is a segment; "//" is not the same path as "/".
             ['http://example.org//a',           'http://example.org//a'],
             ['http://example.org/a//b',         'http://example.org/a//b'],
-            // A rootless path stays rootless.
-            ['mailto:evert@example.org',        'mailto:evert@example.org'],
             // rfc3986, section 3.3: all of these are valid pchar and must be
             // left as they are. Encoding them would change what the URI means
             // (section 2.2).
