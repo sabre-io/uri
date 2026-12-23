@@ -22,9 +22,10 @@ class ResolveTest extends TestCase
     }
 
     /**
+     * @dataProvider rfc3986ResolveData
+     *
      * @throws InvalidUriException
      */
-    #[DataProvider('rfc3986ResolveData')]
     public function testResolveRfc3986Examples(string $reference, string $expected): void
     {
         self::assertEquals(
