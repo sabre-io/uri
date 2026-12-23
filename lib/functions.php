@@ -265,44 +265,42 @@ function build(array $parts): string
 /**
  * Removes the complete "." and ".." segments from a path.
  *
- * This is the remove_dot_segments routine from rfc3986, section 5.2.4,
- * transcribed step by step. Note that a trailing "." or ".." leaves the "/"
- * behind (steps 2B and 2C), so "/a/b/.." normalizes to "/a/" and not to "/a".
+ * This gives the result of the remove_dot_segments routine from rfc3986,
+ * section 5.2.4, in a single pass over the segments. Note that a trailing "."
+ * or ".." leaves the "/" behind (steps 2B and 2C), so "/a/b/.." normalizes to
+ * "/a/" and not to "/a".
  */
 function _remove_dot_segments(string $path): string
 {
-    $output = '';
-    while ('' !== $path) {
-        if (str_starts_with($path, '../')) {
-            $path = substr($path, 3);
-        } elseif (str_starts_with($path, './')) {
-            $path = substr($path, 2);
-        } elseif (str_starts_with($path, '/./')) {
-            // Drops the ".", keeps the second slash. Same below for "/../".
-            $path = substr($path, 2);
-        } elseif ('/.' === $path) {
-            $path = '/';
-        } elseif (str_starts_with($path, '/../') || '/..' === $path) {
-            $path = '/..' === $path ? '/' : substr($path, 3);
-            // Drop the last segment of the output, and its preceding slash.
-            $lastSlash = strrpos($output, '/');
-            $output = false === $lastSlash ? '' : substr($output, 0, $lastSlash);
-        } elseif ('.' === $path || '..' === $path) {
-            $path = '';
-        } else {
-            // Move the first segment, leading slash included, to the output.
-            $nextSlash = strpos($path, '/', str_starts_with($path, '/') ? 1 : 0);
-            if (false === $nextSlash) {
-                $output .= $path;
-                $path = '';
-            } else {
-                $output .= substr($path, 0, $nextSlash);
-                $path = substr($path, $nextSlash);
-            }
+    $segments = explode('/', $path);
+    $last = count($segments) - 1;
+
+    // Leading "." and ".." of a relative path (steps 2A and 2D).
+    $i = 0;
+    while ($i <= $last && ('.' === $segments[$i] || '..' === $segments[$i])) {
+        ++$i;
+    }
+    if ($i > $last) {
+        return '';
+    }
+
+    // Each item is a segment with its leading slash, if it has one.
+    $output = '' === $segments[$i] ? [] : [$segments[$i]];
+    for (++$i; $i <= $last; ++$i) {
+        $segment = $segments[$i];
+        if ('.' !== $segment && '..' !== $segment) {
+            $output[] = '/'.$segment;
+            continue;
+        }
+        if ('..' === $segment) {
+            array_pop($output);
+        }
+        if ($i === $last) {
+            $output[] = '/';
         }
     }
 
-    return $output;
+    return implode('', $output);
 }
 
 /**
