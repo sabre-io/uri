@@ -118,7 +118,7 @@ function normalize(string $uri): string
 
     if (null !== $parts['path'] && !$isOpaque) {
         $pathParts = array_map(
-            _normalize_pct_encoding(...),
+            __NAMESPACE__.'\_normalize_pct_encoding',
             explode('/', $parts['path'])
         );
         // Decoding happens first, so that a segment written as %2E%2E is
