@@ -335,6 +335,7 @@ function _normalize_pct_encoding(string $segment): string
             if (isset($matches[2])) {
                 return rawurlencode($matches[2]);
             }
+            // @phpstan-ignore argument.type (Parameter #1 $codepoint of function chr expects int<0, 255>, int given.)
             $char = chr((int) hexdec($matches[1]));
 
             return 1 === preg_match('/^[A-Za-z0-9\-._~]$/', $char)
