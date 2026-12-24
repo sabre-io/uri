@@ -1,6 +1,12 @@
 ChangeLog
 =========
 
+3.0.5 (2026-12-24)
+------------------
+
+* #188 Keep a path from being read as an authority or a scheme (@tathankochi)
+* #189 Keep the user when resolving a relative URI (@tathankochi)
+
 3.0.4 (2026-12-24)
 ------------------
 
@@ -44,6 +50,12 @@ ChangeLog
 ------------------
 
 * #82: Add empty host and leading slash to Windows file paths (@peterpostmann @phil-davis)
+
+2.3.6 (2026-12-24)
+------------------
+
+* #190 Keep a path from being read as an authority or a scheme (@tathankochi)
+* #191 Keep the user when resolving a relative URI (@tathankochi)
 
 2.3.5 (2026-12-24)
 ------------------
