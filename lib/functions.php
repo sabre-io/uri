@@ -38,8 +38,9 @@ function resolve(string $basePath, string $newPath): string
 
     // rfc3986, section 5.2.2: a reference that carries its own authority takes
     // that authority and its own path. The base contributes neither, so the
-    // port has to come from the reference as well.
+    // user and the port have to come from the reference as well.
     $deltaHasAuthority = null !== $delta['host'];
+    $newParts['user'] = $deltaHasAuthority ? $delta['user'] : $base['user'];
     $newParts['host'] = $deltaHasAuthority ? $delta['host'] : $base['host'];
     $newParts['port'] = $deltaHasAuthority ? $delta['port'] : $base['port'];
 
