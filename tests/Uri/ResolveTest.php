@@ -149,6 +149,17 @@ class ResolveTest extends TestCase
                 '../bar2/.././/bar3/',
                 'http://example.org/foo//bar3/',
             ],
+            // A path must not become an authority
+            [
+                '/foo/bar',
+                '..//example.org/baz',
+                '/.//example.org/baz',
+            ],
+            [
+                'http://example.org/foo/bar',
+                '..//example.net/baz',
+                'http://example.org//example.net/baz',
+            ],
             // Only updating the fragment
             [
                 'https://example.org/foo?a=b',
