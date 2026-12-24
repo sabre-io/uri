@@ -55,6 +55,13 @@ class NormalizeTest extends TestCase
             ['../a',                            'a'],
             ['./a',                             'a'],
             ['.',                               ''],
+            // ... unless the rest would be read as an authority or a scheme.
+            ['/a/..//example.org/b',            '/.//example.org/b'],
+            ['/.//example.org/b',               '/.//example.org/b'],
+            ['foo:/a/..//example.org/b',        'foo:/.//example.org/b'],
+            ['./foo:bar',                       './foo:bar'],
+            ['a/../foo:bar',                    '/foo:bar'],
+            ['./a/foo:bar',                     'a/foo:bar'],
             // %2E decodes to "." (section 2.3), which makes it a dot segment.
             ['http://example.org/a/%2E/b',      'http://example.org/a/b'],
             ['http://example.org/a/%2e%2E/b',   'http://example.org/b'],
