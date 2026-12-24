@@ -1,10 +1,35 @@
 ChangeLog
 =========
 
+3.1.1 (2026-12-24)
+------------------
+
+* #143: test: migrate to phpunit 11 (@phil-davis)
+* #144: chore(ci): pin GitHub actions to SHA (@phil-davis)
+* #155: chore: apply rector IfToNullCoalescingAssignRector rule (@phil-davis)
+* #151: chore(ci): add PHP 8.6 (@phil-davis)
+* #167: Keep base query when resolving an empty reference (@amalsaidov)
+* #170: test: correct expected behaviour resolving empty newpath urls (@schweiger)
+* #173: Do not rewrite the path of opaque URIs in normalize (@shaurya703)
+* #152: fix: implement rfc3986 dot-segment removal and percent-encoding normalization (@binggao1230)
+* #178: perf: remove dot segments in linear time (@chibenwa)
+
 3.1.0 (2026-04-26)
 ------------------
 * #139 add rector check (@ChristophWurst @phil-davis)
 * #140 drop PHP 7.4 8.0 8.1 and support PHP 8.2 and up (@DerDreschner @ChristophWurst @phil-davis)
+
+3.0.4 (2026-12-24)
+------------------
+
+* #161: chore(ci): pin GitHub actions to SHA (@phil-davis)
+* #162: chore(ci): Bump actions (@phil-davis)
+* #165: chore(ci): add PHP 8.6 (@phil-davis)
+* #168: Keep base query when resolving an empty reference (@amalsaidov)
+* #171: test: correct expected behaviour resolving empty newpath urls (@schweiger)
+* #174: Do not rewrite the path of opaque URIs in normalize (@shaurya703)
+* #176: fix: implement rfc3986 dot-segment removal and percent-encoding normalization (@binggao1230)
+* #179: perf: remove dot segments in linear time (@chibenwa)
 
 3.0.3 (2026-04-01)
 ------------------
@@ -37,6 +62,19 @@ ChangeLog
 ------------------
 
 * #82: Add empty host and leading slash to Windows file paths (@peterpostmann @phil-davis)
+
+2.3.5 (2026-12-24)
+------------------
+
+* #125: chore(deps): phpstan major version 2 (@phil-davis)
+* #129: chore (ci): add CI for PHP 8.5 on v2 branch (@phil-davis)
+* #169: Keep base query when resolving an empty reference (@amalsaidov)
+* #172: test: correct expected behaviour resolving empty newpath urls (@schweiger)
+* #175: Do not rewrite the path of opaque URIs in normalize (@shaurya703)
+* #177: fix: implement rfc3986 dot-segment removal and percent-encoding normalization (@binggao1230)
+* #180: perf: remove dot segments in linear time (@chibenwa)
+* #181: chore(ci): add PHP 8.6 (@phil-davis)
+* #182: chore(ci): bump workflow action versions (@phil-davis)
 
 2.3.4 (2024-08-27)
 ------------------
