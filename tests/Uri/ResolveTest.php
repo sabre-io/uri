@@ -132,6 +132,32 @@ class ResolveTest extends TestCase
                 'bar2',
                 'http://example.org/foo/bar2',
             ],
+            // The user is part of the authority, just like the host and port
+            [
+                'http://user@example.org:81/foo/bar',
+                'bar2',
+                'http://user@example.org:81/foo/bar2',
+            ],
+            [
+                'http://user@example.org/foo',
+                '/bar',
+                'http://user@example.org/bar',
+            ],
+            [
+                'http://user@example.org/foo',
+                '?a=b',
+                'http://user@example.org/foo?a=b',
+            ],
+            [
+                'http://user@example.org/foo',
+                '//example.net/bar',
+                'http://example.net/bar',
+            ],
+            [
+                'http://user@example.org/foo',
+                '//other@example.net/bar',
+                'http://other@example.net/bar',
+            ],
             // Now the base path ended with a slash
             [
                 'http://example.org/foo/bar/',
