@@ -255,13 +255,24 @@ function build(array $parts): string
         // If there's a scheme, there's also a host.
         $uri = $parts['scheme'].':';
     }
-    if ('' !== $authority || (isset($parts['scheme']) && 'file' === $parts['scheme'])) {
+    $hasAuthority = '' !== $authority || (isset($parts['scheme']) && 'file' === $parts['scheme']);
+    if ($hasAuthority) {
         // No scheme, but there is a host.
         $uri .= '//'.$authority;
     }
 
     if (isset($parts['path'])) {
-        $uri .= $parts['path'];
+        $path = (string) $parts['path'];
+        if (!$hasAuthority && str_starts_with($path, '//')) {
+            // Without an authority, the start of this path would be read as one
+            // (rfc3986, section 3.3).
+            $path = '/.'.$path;
+        } elseif ('' === $uri && 1 === preg_match('/^[A-Za-z0-9+.\-]+:/', $path)) {
+            // Without a scheme, the first segment would be read as one
+            // (rfc3986, section 4.2).
+            $path = './'.$path;
+        }
+        $uri .= $path;
     }
     if (isset($parts['query'])) {
         $uri .= '?'.$parts['query'];
