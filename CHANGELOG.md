@@ -1,6 +1,19 @@
 ChangeLog
 =========
 
+2.3.5 (2026-12-24)
+------------------
+
+* #125: chore(deps): phpstan major version 2 (@phil-davis)
+* #129: chore (ci): add CI for PHP 8.5 on v2 branch (@phil-davis)
+* #169: Keep base query when resolving an empty reference (@amalsaidov)
+* #172: test: correct expected behaviour resolving empty newpath urls (@schweiger)
+* #175: Do not rewrite the path of opaque URIs in normalize (@shaurya703)
+* #177: fix: implement rfc3986 dot-segment removal and percent-encoding normalization (@binggao1230)
+* #180: perf: remove dot segments in linear time (@chibenwa)
+* #181: chore(ci): add PHP 8.6 (@phil-davis)
+* #182: chore(ci): bump workflow action versions (@phil-davis)
+
 2.3.4 (2024-08-27)
 ------------------
 
