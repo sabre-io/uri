@@ -16,5 +16,5 @@ class Version
     /**
      * Full version number.
      */
-    public const VERSION = '2.3.5';
+    public const VERSION = '2.3.6';
 }

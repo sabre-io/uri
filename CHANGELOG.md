@@ -1,6 +1,12 @@
 ChangeLog
 =========
 
+2.3.6 (2026-12-24)
+------------------
+
+* #190 Keep a path from being read as an authority or a scheme (@tathankochi)
+* #191 Keep the user when resolving a relative URI (@tathankochi)
+
 2.3.5 (2026-12-24)
 ------------------
 
