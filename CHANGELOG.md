@@ -1,6 +1,12 @@
 ChangeLog
 =========
 
+3.1.2 (2026-12-24)
+------------------
+
+* #186 Keep a path from being read as an authority or a scheme (@tathankochi)
+* #187 Keep the user when resolving a relative URI (@tathankochi)
+
 3.1.1 (2026-12-24)
 ------------------
 
@@ -18,6 +24,12 @@ ChangeLog
 ------------------
 * #139 add rector check (@ChristophWurst @phil-davis)
 * #140 drop PHP 7.4 8.0 8.1 and support PHP 8.2 and up (@DerDreschner @ChristophWurst @phil-davis)
+
+3.0.5 (2026-12-24)
+------------------
+
+* #188 Keep a path from being read as an authority or a scheme (@tathankochi)
+* #189 Keep the user when resolving a relative URI (@tathankochi)
 
 3.0.4 (2026-12-24)
 ------------------
@@ -62,6 +74,12 @@ ChangeLog
 ------------------
 
 * #82: Add empty host and leading slash to Windows file paths (@peterpostmann @phil-davis)
+
+2.3.6 (2026-12-24)
+------------------
+
+* #190 Keep a path from being read as an authority or a scheme (@tathankochi)
+* #191 Keep the user when resolving a relative URI (@tathankochi)
 
 2.3.5 (2026-12-24)
 ------------------
