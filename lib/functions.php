@@ -200,6 +200,21 @@ function parse(string $uri): array
     }
 
     /*
+     * Before PHP8, parse_url with an empty query (a lone "?") would not set the 'query' key
+     * of the returned result. So for older branches that still support PHP7, we need to
+     * directly inspect the URI and manually find the query.
+     */
+    if (!isset($result['query'])) {
+        // Get everything before the "#" that starts the fragment.
+        $withoutFragment = explode('#', $uri, 2)[0];
+        // If there is a "?" in the string, then there is a query,
+        // and it must have been the empty string.
+        if (false !== strpos($withoutFragment, '?')) {
+            $result['query'] = '';
+        }
+    }
+
+    /*
      * phpstan is not able to process all the things that happen while this function
      * constructs the result array. It only understands the $result is
      * non-empty-array<string, mixed>
