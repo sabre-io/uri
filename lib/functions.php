@@ -79,11 +79,12 @@ function resolve(string $basePath, string $newPath): string
     // An empty query "http://example.com/foo?" causes 'query' to be the empty string
     if (null !== $delta['query'] && '' !== $delta['query']) {
         $newParts['query'] = $delta['query'];
-    } elseif (isset($base['query']) && null === $delta['host'] && (null === $delta['path'] || '' === $delta['path'])) {
+    } elseif (null === $delta['query'] && isset($base['query']) && null === $delta['host'] && (null === $delta['path'] || '' === $delta['path'])) {
         // Keep the old query if host and path didn't change. parse() reports an
         // empty reference as an empty-string path (rather than null), so an
         // empty reference must be treated the same as "no path" here, otherwise
-        // the base query would be dropped.
+        // the base query would be dropped. A reference with an empty query ("?")
+        // does have a query, and it replaces the query of the base.
         $newParts['query'] = $base['query'];
     }
     // From PHP 8, no "#" fragment at all causes 'fragment' to be null.
@@ -196,6 +197,21 @@ function parse(string $uri): array
     $result = parse_url($uri);
     if (false === $result) {
         $result = _parse_fallback($uri);
+    }
+
+    /*
+     * Before PHP8, parse_url with an empty query (a lone "?") would not set the 'query' key
+     * of the returned result. So for older branches that still support PHP7, we need to
+     * directly inspect the URI and manually find the query.
+     */
+    if (!isset($result['query'])) {
+        // Get everything before the "#" that starts the fragment.
+        $withoutFragment = explode('#', $uri, 2)[0];
+        // If there is a "?" in the string, then there is a query,
+        // and it must have been the empty string.
+        if (false !== strpos($withoutFragment, '?')) {
+            $result['query'] = '';
+        }
     }
 
     /*
