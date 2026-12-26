@@ -120,6 +120,17 @@ class ResolveTest extends TestCase
                 '?a=b',
                 '//example.org/foo?a=b',
             ],
+            // An empty query replaces the query of the base
+            [
+                'http://example.org/foo?a=b',
+                '?',
+                'http://example.org/foo',
+            ],
+            [
+                'http://example.org/foo?a=b#c',
+                '?#d',
+                'http://example.org/foo#d',
+            ],
             // Ports and fragments
             [
                 'https://example.org:81/foo#hey',
