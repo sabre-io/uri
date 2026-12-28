@@ -215,6 +215,42 @@ class ResolveTest extends TestCase
                 'mailto:foo@example.org',
                 'mailto:foo@example.org',
             ],
+            // References with a scheme still remove dot segments from hierarchical paths
+            [
+                'http://a/b/c',
+                'http://example.org/a/b/../c',
+                'http://example.org/a/c',
+            ],
+            [
+                'http://a/b/c',
+                'http://example.org/a/./b/..',
+                'http://example.org/a/',
+            ],
+            [
+                'http://a/b/c',
+                'http://example.org/../a',
+                'http://example.org/a',
+            ],
+            [
+                'http://a/b/c',
+                'http:/a/b/../c',
+                'http:/a/c',
+            ],
+            [
+                'http://a/b/c',
+                'http:/a/..//example.org/b',
+                'http:/.//example.org/b',
+            ],
+            [
+                'http://a/b/c',
+                'http://example.org',
+                'http://example.org',
+            ],
+            [
+                'http://a/b/c',
+                'mailto:a/../b',
+                'mailto:a/../b',
+            ],
             // Resolving empty path
             [
                 'http://www.example.org',
