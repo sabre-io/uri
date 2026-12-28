@@ -1,6 +1,11 @@
 ChangeLog
 =========
 
+2.3.7 (2026-12-28)
+------------------
+
+* #197 Do not keep the base query for a reference with an empty query (@ardazeybek-dev)
+
 2.3.6 (2026-12-24)
 ------------------
 
