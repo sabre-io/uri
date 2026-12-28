@@ -1,6 +1,11 @@
 ChangeLog
 =========
 
+3.0.6 (2026-12-28)
+------------------
+
+* #196 Do not keep the base query for a reference with an empty query (@ardazeybek-dev)
+
 3.0.5 (2026-12-24)
 ------------------
 
@@ -50,6 +55,11 @@ ChangeLog
 ------------------
 
 * #82: Add empty host and leading slash to Windows file paths (@peterpostmann @phil-davis)
+
+2.3.7 (2026-12-28)
+------------------
+
+* #197 Do not keep the base query for a reference with an empty query (@ardazeybek-dev)
 
 2.3.6 (2026-12-24)
 ------------------
