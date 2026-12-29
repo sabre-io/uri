@@ -54,9 +54,9 @@ function resolve(string $basePath, string $newPath): string
             // Removing last component from base path.
             $path = (string) $base['path'];
             $length = strrpos($path, '/');
-            if (false !== $length) {
-                $path = substr($path, 0, $length);
-            }
+            // rfc3986, section 5.2.3: a base path without a slash is only a
+            // last component, so nothing of it is kept.
+            $path = false === $length ? '' : substr($path, 0, $length);
             $path .= '/'.$delta['path'];
         }
     } else {
