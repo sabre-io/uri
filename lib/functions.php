@@ -25,8 +25,13 @@ function resolve(string $basePath, string $newPath): string
     $delta = parse($newPath);
 
     // If the new path defines a scheme, it's absolute and we can just return
-    // that.
+    // that after removing dot segments from hierarchical paths (rfc3986,
+    // section 5.2.2).
     if (null !== $delta['scheme']) {
+        if (null !== $delta['path'] && (null !== $delta['host'] || str_starts_with($delta['path'], '/'))) {
+            $delta['path'] = _remove_dot_segments($delta['path']);
+        }
+
         return build($delta);
     }
 
