@@ -299,6 +299,17 @@ class ResolveTest extends TestCase
                 '//example.net/',
                 '//example.net/',
             ],
+            // A base path without a slash has only a last component to remove
+            [
+                'foo',
+                'bar',
+                '/bar',
+            ],
+            [
+                'foo.html?a=b',
+                'bar/baz.html',
+                '/bar/baz.html',
+            ],
             // Allow to use an empty base
             [
                 '',
