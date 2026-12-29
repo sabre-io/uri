@@ -1,6 +1,12 @@
 ChangeLog
 =========
 
+3.0.7 (2026-12-30)
+------------------
+
+* #204 Remove the last component of a base path that has no slash (@leninworld)
+* #206 Remove dot segments when resolving a reference with a scheme (@tathankochi)
+
 3.0.6 (2026-12-28)
 ------------------
 
@@ -55,6 +61,12 @@ ChangeLog
 ------------------
 
 * #82: Add empty host and leading slash to Windows file paths (@peterpostmann @phil-davis)
+
+2.3.8 (2026-12-30)
+------------------
+
+* #205 Remove the last component of a base path that has no slash (@leninworld)
+* #207 Remove dot segments when resolving a reference with a scheme (@tathankochi)
 
 2.3.7 (2026-12-28)
 ------------------
